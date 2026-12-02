@@ -1,0 +1,16 @@
+/*
+ * YOUR CSS PLAYGROUND — loaded AFTER the real Hermes styles.
+ * Save this file to see Vite update the isolated browser preview.
+ * Delete an override to return that part to upstream styling.
+ * This file is NOT loaded by the installed Hermes application.
+ *
+ * Browser editor: the floating "UI LAB / CSS" button adds another temporary
+ * layer on top. Export that CSS or paste it here to keep it in source.
+ * For structure/layout markup, edit the real .tsx files in apps/desktop/src.
+ */
+
+/* Example (uncomment to experiment):
+:root {
+  --radius: 0.75rem;
+}
+*/

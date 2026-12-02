@@ -1,0 +1,7 @@
+# Local tools, credentials/browser state, caches and evidence are not source.
+.tools/
+.state/
+__pycache__/
+*.pyc
+VERIFIED.md
+WORKFLOW-NOTES.md

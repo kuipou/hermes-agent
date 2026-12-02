@@ -1,0 +1,10 @@
+{
+  "folders": [{ "name": "Hermes UI playground — NOT the installed app", "path": ".." }],
+  "settings": {
+    "files.watcherExclude": { "**/node_modules/**": true, "**/.git/objects/**": true, "ui-lab/.tools/**": true, "ui-lab/.state/**": true },
+    "search.exclude": { "ui-lab/.tools/**": true, "ui-lab/.state/**": true, "**/node_modules/**": true },
+    "files.exclude": { "ui-lab/.tools": true, "ui-lab/.state": true },
+    "terminal.integrated.cwd": "${workspaceFolder}",
+    "window.title": "UI PLAYGROUND · ${activeEditorShort}${separator}${appName}"
+  }
+}

@@ -1,3 +1,53 @@
+# Hermes UI playground — isolated CSS/layout development
+
+This branch contains the real Hermes renderer plus a fixture-only browser playground. It does **not** update or connect to your installed Hermes app.
+
+## Clone and start
+
+Prerequisites: Git and Python 3.12+ available as `python3`. Node and pnpm are downloaded into this checkout from the checked-in pins; no global Node installation is needed.
+
+```sh
+git clone --depth 1 --branch ui-playground https://github.com/kuipou/hermes-agent.git hermes-ui-playground
+cd hermes-ui-playground
+python3 -I -B ui-lab/bootstrap-tools.py
+python3 -I -B ui-lab/run.py install
+python3 -I -B ui-lab/run.py start
+```
+
+Open **http://127.0.0.1:5186/**. On Windows you can use `ui-lab/SETUP-UI-LAB.cmd` once, then `ui-lab/START-UI-LAB.cmd`. Keep the server terminal open; Ctrl+C stops this preview only.
+
+Windows x64 is runtime-tested. The bootstrap selects pinned Windows/Linux/macOS x64/ARM64 artifacts; non-Windows native startup has not been qualified here. The automated browser checks currently require Microsoft Edge on Windows.
+
+## Edit and track changes
+
+- Quick source styles: `ui-lab/overrides.css`.
+- Full layouts and styles: `apps/desktop/src/` (React TSX, CSS and Tailwind classes).
+- Browser editor: **UI LAB / CSS**, or Alt+Shift+C. Browser drafts are **not Git changes**: export/paste the CSS into `ui-lab/overrides.css` before committing.
+- Full guide and stylesheet list: [`ui-lab/README.md`](ui-lab/README.md), [`CSS-INVENTORY.md`](ui-lab/CSS-INVENTORY.md).
+
+```sh
+git pull --ff-only origin ui-playground
+# Edit and save source files.
+git status
+git diff
+git add ui-lab/overrides.css
+# Also add any specific TSX/CSS files you changed.
+git commit -m "style(ui): refine spacing [skip ci]"
+git push origin ui-playground
+```
+
+Pull before starting on another computer; commit/push before switching machines. Do not use force-push, `reset --hard`, or `git clean` to synchronize design work. Local tools, browser state, downloads, caches and private evidence are ignored, not published. No credentials or live profiles are needed to run the preview.
+
+The branch retains the original upstream ancestor; the fixture boundary and toolchain pins are recorded in [`ui-lab/UPSTREAM.json`](ui-lab/UPSTREAM.json). `python3 -I -B ui-lab/run.py check` accepts ordinary design commits and shallow clones, but refuses unreviewed changes to the pinned fixture/toolchain contracts. It is browser qualification, not production Electron/backend acceptance.
+
+**This is a design branch, not an upstream PR.** The fork's `main` and Actions settings are left unchanged. `[skip ci]` prevents unwanted push CI for design-only commits; local checks remain available. Upstream changes are reviewed separately rather than auto-merged into this branch.
+
+---
+
+## Original upstream Hermes documentation
+
+**Do not use the Agent installation instructions below to launch this playground. Use the commands above.** The original project documentation and license remain below for reference.
+
 <p align="center">
   <img src="assets/banner.png" alt="Hermes Agent" width="100%">
 </p>

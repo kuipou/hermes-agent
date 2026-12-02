@@ -1,0 +1,2 @@
+# Keep Windows launchers runnable after checkout; Git stores canonical LF.
+*.cmd text eol=crlf
