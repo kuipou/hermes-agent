@@ -2,7 +2,7 @@
 
 This is an independent copy of the **real Hermes Desktop renderer**, plus a browser-only fixture harness and CSS editor. It is **not** the installed app and has no running Hermes backend or LLM.
 
-Location: your independent checkout. Upstream main snapshot: `d3fc37d081d254498a46226bdd2670f04fd082ad`, including redesign fast-follows #162983, saved default agent #162921 and subsequent boot-stage diagnostics; see `UPSTREAM.json`. Branch: `ui-playground` in https://github.com/kuipou/hermes-agent.
+Location: your independent checkout. Upstream main snapshot: `edfb695ada490668f03879d36571d0d6b48a7844`, including the merged redesign activity indicators, filter/sort, project ordering, status-bar customization, avatar sync and subsequent agent-name/routine fixes; see `UPSTREAM.json` and `UPSTREAM-REVIEW.md`. Branch: `ui-playground` in https://github.com/kuipou/hermes-agent.
 
 ## First run on another computer
 

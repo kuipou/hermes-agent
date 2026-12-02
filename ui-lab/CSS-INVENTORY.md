@@ -1,8 +1,8 @@
 # Full renderer stylesheet inventory
 
-Source baseline: `d3fc37d081d254498a46226bdd2670f04fd082ad` (independent main checkout).
+Source baseline: `edfb695ada490668f03879d36571d0d6b48a7844` (independent main checkout).
 
-Tracked renderer CSS files: **69**. Redesign CSS files: **26**. React TSX files: **1660**.
+Tracked renderer CSS files: **70**. Redesign CSS files: **26**. React TSX files: **1673**.
 
 All files below are in this independent source tree. Edit them directly for live refresh, or use `ui-lab/overrides.css` for a simpler reversible overlay.
 
@@ -67,6 +67,7 @@ Layout is also expressed through JSX structure and Tailwind className strings in
 - `apps/desktop/src/components/assistant-ui/thread/redesign.css`
 - `apps/desktop/src/components/assistant-ui/thread/timeline.css`
 - `apps/desktop/src/components/chat/status-stack.css`
+- `apps/desktop/src/components/free-tier/plan-limit.css`
 - `apps/desktop/src/components/onboarding/first-run/intro-copy.css`
 - `apps/desktop/src/components/onboarding/surface.css`
 - `apps/desktop/src/components/particles/particle-field.css`

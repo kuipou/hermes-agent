@@ -1,5 +1,49 @@
 # Redesign upstream review — 2026-12-02
 
+## Current refresh: merged main only
+
+The owner requested applying what has merged. The sampled upstream main is now `edfb695ada490668f03879d36571d0d6b48a7844` (tree `791feb73b28593f8192b2cc57af1d6f007a752ef`), observed at `2026-12-02T23:00:59Z`. This is a fixed source observation, not a promise that main cannot advance afterward.
+
+- Previous qualified native base: `d3fc37d081d254498a46226bdd2670f04fd082ad`.
+- Previous public playground tip retained as an ancestor: `77c9e9d7e917e3550a9170e96f60c104b9cb03e5`.
+- This incremental upstream range changes 264 paths: 178 Desktop paths and three shared paths. The native renderer/shared/Electron tree is preserved exactly from the sampled main, not hand-reimplemented in the lab.
+- Comparison: https://github.com/NousResearch/hermes-agent/compare/d3fc37d081d254498a46226bdd2670f04fd082ad...edfb695ada490668f03879d36571d0d6b48a7844
+- An ordinary two-parent merge retains the playground history and source-only lab additions. No open-PR branch is fetched or cherry-picked, no force-push/rebase is used, and fork `main` and the installed Desktop are not update targets.
+
+### Included merged Desktop changes
+
+- [#162976](https://github.com/NousResearch/hermes-agent/pull/162976): running versus unread indicators and active work in folded groups.
+- [#163040](https://github.com/NousResearch/hermes-agent/pull/163040): distinct violet subagent/delegating state.
+- [#163015](https://github.com/NousResearch/hermes-agent/pull/163015): sidebar session filtering and sorting.
+- [#163031](https://github.com/NousResearch/hermes-agent/pull/163031): project drag-to-reorder and Move Up/Down.
+- [#163056](https://github.com/NousResearch/hermes-agent/pull/163056): plugin-rail scrolling/divider and group timestamp/action overlap.
+- [#163034](https://github.com/NousResearch/hermes-agent/pull/163034): Light/Dark Make it yours horizontal shift.
+- [#163057](https://github.com/NousResearch/hermes-agent/pull/163057): right-click status-bar customization.
+- [#163048](https://github.com/NousResearch/hermes-agent/pull/163048): easier-to-find Classic/Redesign switch.
+- [#162994](https://github.com/NousResearch/hermes-agent/pull/162994): profile avatar/orb synchronization.
+- [#162937](https://github.com/NousResearch/hermes-agent/pull/162937): scaled Webapp sticky clipping and composer geometry.
+- [#162988](https://github.com/NousResearch/hermes-agent/pull/162988): background-process status after reconnect/rebind/tool events.
+- [#163094](https://github.com/NousResearch/hermes-agent/pull/163094): Plugins becomes the first/default Capabilities tab.
+- [#162581](https://github.com/NousResearch/hermes-agent/pull/162581): same-chat free-plan recovery UI and related optional billing fields.
+- [#163084](https://github.com/NousResearch/hermes-agent/pull/163084): group-header test race correction.
+
+The newer sampled main additionally includes #163166 (pet/titlebar geometry), #163167 (routine runs excluded from resting agent chats), #163170 (edited agent names in the sidebar), #163179 (Classic Appearance redesign toggle), and #163181 (routine results in the notification tray). Windows MSIX staging and PKCE-help source changes are included as upstream source too; this browser fixture does not execute installers or authentication.
+
+### Fixture-boundary admission and checks
+
+Only two of the 11 pinned inputs change in this range, and their complete diffs were inspected before repinning:
+
+- `apps/shared/src/gateway-contract.generated.ts`: optional `SubscriptionStateResult.paid_plan`, optional `ErrorSurface.billing_url` / `org_id`, and comment-only friction/error documentation. No legacy fixture method/envelope is replaced by this diff.
+- `apps/desktop/src/global.d.ts`: optional `DesktopRosterAgent.profileMetadata` with optional `display_name` and `title`. The single-agent synthetic roster may omit it.
+
+The other nine pins, including transport/client/preference implementations, native Vite config, `pm/lock.json` and `pnpm-lock.yaml`, are byte-identical. The Desktop package manifest is unchanged too. No dependency upgrade or new fixture success/mutation handler is required for these optional additions. The explicit nonexecuting read fixtures, blocked backend operations, off-origin guard and fixture-only session authority remain unchanged.
+
+Publication is gated by a cold-start run of the existing strict lab TypeScript and browser smoke suite, recording its actual exits, source fingerprint, CSS editing/export/HMR, settings and network/write negative controls. Those checks qualify the isolated browser harness, not every newly merged feature with a real backend, native window controls, Electron packaging, MSIX updates or avatar writes.
+
+## Historical review: earlier qualified snapshots
+
+The remainder records the earlier refresh through `d3fc37d`. Its counts and unchanged-pin statements apply to that older range, not the current refresh above.
+
 These reviewed changes are now included in the isolated playground at the owner's request. The installed app is not an update target.
 
 - Previous playground base: `db0a32df79f155f1e13002c5c5e78108cbd49fd7`.
