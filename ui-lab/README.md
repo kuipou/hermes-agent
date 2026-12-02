@@ -117,6 +117,8 @@ This verifies the browser layout/editing harness, not packaged Electron parity, 
 
 ## Git workflow
 
+Before pulling updates to the upstream application, stop the preview with Ctrl+C, pull, then start it again before running `check`. This avoids retaining Vite hot-update module identities across an upstream boot-store update. Ordinary CSS/layout editing still uses live refresh.
+
 Browser CSS drafts are local browser storage, not automatically committed. Export/paste them into `ui-lab/overrides.css`, or edit source files directly. Review and commit only your intended source changes:
 
 ```sh
