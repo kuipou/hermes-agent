@@ -2,8 +2,9 @@
   "schema_version": 1,
   "repository": "https://github.com/NousResearch/hermes-agent",
   "branch": "main",
-  "commit": "12049ab7af616a1589afce99651b6a725dbeb5d7",
-  "tree": "543979d94b58e9e29a2a69ce1a834ac5c38cb71b",
+  "commit": "d3fc37d081d254498a46226bdd2670f04fd082ad",
+  "tree": "3ed36112c96a1cde84a80e74af3265494ebbf560",
+  "previous_qualified_commit": "12049ab7af616a1589afce99651b6a725dbeb5d7",
   "previous_commit": "db0a32df79f155f1e13002c5c5e78108cbd49fd7",
   "fixture_transport": "Nonexecuting legacy read fixtures only; not full gateway compatibility",
   "contract_sha256": {
