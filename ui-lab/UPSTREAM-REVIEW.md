@@ -1,6 +1,33 @@
-# Redesign upstream review — 2026-12-02
+# Redesign upstream review
 
-## Current refresh: merged main only
+## Current refresh: reviewed merged batch through cdf7f4ca
+
+The owner requested applying the newly reported merged work. This refresh pins the reviewed main snapshot `cdf7f4ca5f066ac47c87a80cdf01d52e0c221fe7` (tree `d07e0a2b7e9a48fb86f8cb1531b40a735de5d6de`), sampled at `2026-12-03T00:59:28Z`, rather than pulling additional unreviewed work that might arrive afterward.
+
+- Previous qualified native base: `edfb695ada490668f03879d36571d0d6b48a7844`.
+- Previous public playground tip retained as an ancestor: `a537f1211f96a1bf67b0b32f11f684d57745781a`.
+- Complete incremental Git diff: 183 changed paths, including 45 Desktop paths, no shared paths and no renderer CSS changes. Regenerating the stylesheet inventory updates its source pin; the existing CSS editing layer is retained.
+- Comparison: https://github.com/NousResearch/hermes-agent/compare/edfb695ada490668f03879d36571d0d6b48a7844...cdf7f4ca5f066ac47c87a80cdf01d52e0c221fe7
+- An ordinary two-parent merge preserves prior public history. Native renderer/shared/Electron/product inputs remain identical to the pinned upstream. No open-PR branch, force-push/rebase, fork-main update, installed-app update or remote-host change is part of this refresh.
+
+### Newly included merged Desktop PRs
+
+- [#163110](https://github.com/NousResearch/hermes-agent/pull/163110), merge `1b3d9a729a3cc4eff6efa50ce3f882edb69d2a85`: page-overlay chrome uses the native window-control footprint, keeping its close control out of Windows/Linux caption buttons.
+- [#163210](https://github.com/NousResearch/hermes-agent/pull/163210), merge `b5a7bb4d95b1ecb55172c8196faa9c4fe2b0f8f9`: redesigned Settings omits its stray floating close button; Classic retains it and Escape remains the page-close route.
+- [#163223](https://github.com/NousResearch/hermes-agent/pull/163223), merge `a61b1930f8fc9ad14a0c2e45d3c3b4983dc0b1f6`: provider setup/removal UI respects the selected non-default agent's credential scope, makes key affordances actionable and preserves inherited-login hints.
+- [#163206](https://github.com/NousResearch/hermes-agent/pull/163206), merge `c52e7c15e0e9d4975bc69b9fd4e7a106a6d18754`: packaged updater background preparation, ready-to-restart copy/status and About opt-out. The upstream packaged feature defaults on; importing its source here does not run it or change the installed app's preference.
+
+Local ancestry checks prove all four merge commits belong to this exact main snapshot. Open palette/token proposals #163213/#163237 and the previously open caption-band/tab/sidebar branches are not cherry-picked. Other main-source changes are retained as the upstream base, but only the isolated browser harness is executed.
+
+### Explicit contract admission and qualification scope
+
+The full diff of the only changed fixture/toolchain pin, `apps/desktop/src/global.d.ts`, was reviewed before repinning. It adds optional updater `getPrestage`, `setPrestage` and `onStatus` methods; preference/status-patch DTOs; and optional `preparedVersion`, `prestageStatus` and `prestageSupported` status fields. It changes no legacy fixture transport, session authority or native preference persistence shape.
+
+The other ten pins, Desktop package manifest and dependency inputs are byte-identical to the previous qualification. No new fixture success handler or dependency upgrade is introduced: the updater remains disabled and backend, credential, installation and real-process mutations remain rejected. Publication is gated by a fresh cold-start strict lab TypeScript and full browser smoke run on the final head, with actual exits and before/after source fingerprints.
+
+Browser checks qualify layout/editing, startup, settings reachability and network/write rejection. They do not certify native Windows caption geometry, credential deletion, updater downloads/staging, Electron packaging or production backend behavior. No packaged updater is launched by this browser/Vite fixture.
+
+## Archived refresh through edfb695a — 2026-12-02
 
 The owner requested applying what has merged. The sampled upstream main is now `edfb695ada490668f03879d36571d0d6b48a7844` (tree `791feb73b28593f8192b2cc57af1d6f007a752ef`), observed at `2026-12-02T23:00:59Z`. This is a fixed source observation, not a promise that main cannot advance afterward.
 
