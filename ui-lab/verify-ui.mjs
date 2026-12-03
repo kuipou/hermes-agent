@@ -79,7 +79,7 @@ try {
   assert(fs.readFileSync(exportFile, 'utf8').includes('--ui-lab-editor-proof: active'))
   pass('CSS draft exports as a real downloadable file', exportFile)
   await click(null, '#inspect')
-  await click('View')
+  await click('Settings')
   assert(await browser.evaluate(`document.getElementById('hermes-ui-lab-toolbar').shadowRoot.querySelector('#status').textContent.startsWith('Picked ')`))
   pass('element picker uses a real visible app element', await browser.evaluate(`document.getElementById('hermes-ui-lab-toolbar').shadowRoot.querySelector('#status').textContent`))
   await browser.evaluate(`window.hermesDesktop.uiPreferences.write({values:{'hermes.desktop.uiLabVerification':'persisted-in-fixture'}})`)
@@ -106,13 +106,13 @@ try {
   pass('source CSS hot-refreshes without reloading the page', 'Task-owned test stylesheet changed and restored; user override file untouched')
 
   await click('Settings')
-  await wait(`document.body.innerText.includes('Appearance')`, 'settings page')
+  await wait(`document.querySelector('[data-slot="portal-settings-menu"] [role="menu"]') !== null`, 'native Settings menu')
   await screenshot('settings')
-  pass('real settings layout is reachable', await browser.evaluate(`({hash:location.hash,text:document.body.innerText.slice(0,6000)})`))
-  if (await browser.evaluate(`[...document.querySelectorAll('button')].some(e=>e.innerText.trim()==='Appearance')`)) {
-    await click('Appearance'); await sleep(1500); await screenshot('appearance')
-    pass('appearance controls are reachable', await browser.evaluate(`document.body.innerText.slice(0,6000)`))
-  }
+  pass('native Settings menu is reachable', await browser.evaluate(`({hash:location.hash,text:document.querySelector('[data-slot="portal-settings-menu"]').innerText})`))
+  await click('Appearance')
+  await wait(`location.hash.includes('/settings') && document.querySelector('[data-slot="appearance-overview"]') !== null && document.querySelector('[data-slot="portal-settings-menu"]') === null`, 'real Appearance settings page')
+  await screenshot('appearance')
+  pass('real Appearance settings controls are reachable', await browser.evaluate(`({hash:location.hash,text:document.querySelector('[data-slot="appearance-overview"]').innerText})`))
 
   const guards = await browser.evaluate(`(async()=>{
     let fetchRejected=false,wsRejected=false,mutationRejected=false;

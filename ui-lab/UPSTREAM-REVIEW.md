@@ -1,6 +1,37 @@
 # Redesign upstream review
 
-## Current refresh: reviewed merged batch through cdf7f4ca
+## Current refresh: native CLI-view development baseline through 403e2102
+
+The owner selected the built-in/native direction for desk-cli-view and requested refreshing the isolated playground before designing that change. This refresh pins main `403e21026342e4fb5856fee10926213e10b9e678` (tree `1ee21ef2710bdac1b2ebc5eede45a13ec5d58c56`), sampled at `2026-12-03T10:51:04Z`. It updates the source baseline; it does not itself implement or install the new optional CLI mode.
+
+- Previous qualified upstream: `cdf7f4ca5f066ac47c87a80cdf01d52e0c221fe7`.
+- Previous published playground tip preserved as an ancestor: `be256d498b534fe40f2470876cc5fd804ea74c93`.
+- Complete local Git diff: 227 paths, including 150 Desktop paths and no shared paths. The stylesheet inventory is regenerated from this source rather than carrying a historical CSS list.
+- Comparison: https://github.com/NousResearch/hermes-agent/compare/cdf7f4ca5f066ac47c87a80cdf01d52e0c221fe7...403e21026342e4fb5856fee10926213e10b9e678
+- Ordinary two-parent merge; no reset, rebase, force-push, fork-main update or open-PR cherry-pick. Native product files equal this reviewed snapshot; the isolated editing layer and CSS overrides are retained.
+
+### Included merged highlights
+
+These are highlights, not an exhaustive title-filtered list. Each PR was read back as merged into main and its exact merge commit was verified as an ancestor of this snapshot.
+
+- [#163252](https://github.com/NousResearch/hermes-agent/pull/163252), `61c7946f945c456df1c456b3b8ce7540e24b39c6`: expanded/collapsible/resizable global navigation, sidebar Settings popover and redesigned page/tab navigation. Settings entry now opens its menu before selecting Appearance; the browser test follows that real route.
+- [#163213](https://github.com/NousResearch/hermes-agent/pull/163213), `314b9290447ca33c63b7189d515234c89cd7b68c`: non-Portal themes paint the redesign from their own palette, with artwork visibility tied to the owning theme.
+- [#163299](https://github.com/NousResearch/hermes-agent/pull/163299), `9394b567fd7370537ddfeec53f1cb92f3cea015f`: hairline tool-summary rows and a native ToolRunFrame. This is the new starting point for CLI-view design, not the old dashed-box renderer.
+- [#163298](https://github.com/NousResearch/hermes-agent/pull/163298), `714b28a9996789bdc890fc6c01216ce5962eb9a2`: native caption/chrome insets across zoom/compact layouts. Browser qualification does not certify actual Windows caption geometry.
+
+The snapshot also retains upstream Overview, Routines, sidebar activity/subagent, clipping and group-chat presentation changes. No attempt is made here to separately qualify every feature against a real backend.
+
+### Fixture/toolchain admission
+
+Only `apps/desktop/src/global.d.ts` changes among the eleven pinned boundaries. Its full diff adds optional `nativeChrome: { start: number; top: number; end: number }` to the connection and window-state types. Existing fixture window responses may omit it; no transport, preference-persistence or mutation implementation changes are needed.
+
+The other ten pinned boundaries, package manifests, lockfiles and Vite/test/toolchain inputs are unchanged. Reuse the admitted physical dependencies and portable Node; do not upgrade them. Backend/process/file/credential/installation mutations remain unavailable, and there is no real gateway or updater execution.
+
+The lab browser assertions are adapted only to changed native navigation: select a still-visible native Settings control for the CSS picker, then verify the actual Settings menu and navigate to the real Appearance page. Preserve the existing draft/export/reload/clear/HMR and network/write negative controls; do not count menu visibility alone as reaching the page.
+
+Publication is gated by a fresh cold-start strict lab TypeScript and browser run bound to the final source fingerprint. The selected built-in direction does not authorize replaying the declined SDK contracts, changing the old standalone artifact, opening an upstream PR or updating the installed app. Browser success is not Electron/native lifecycle acceptance.
+
+## Archived refresh: reviewed merged batch through cdf7f4ca
 
 The owner requested applying the newly reported merged work. This refresh pins the reviewed main snapshot `cdf7f4ca5f066ac47c87a80cdf01d52e0c221fe7` (tree `d07e0a2b7e9a48fb86f8cb1531b40a735de5d6de`), sampled at `2026-12-03T00:59:28Z`, rather than pulling additional unreviewed work that might arrive afterward.
 

@@ -1,8 +1,8 @@
 # Full renderer stylesheet inventory
 
-Source baseline: `cdf7f4ca5f066ac47c87a80cdf01d52e0c221fe7` (independent main checkout).
+Source baseline: `403e21026342e4fb5856fee10926213e10b9e678` (independent main checkout).
 
-Tracked renderer CSS files: **70**. Redesign CSS files: **26**. React TSX files: **1673**.
+Tracked renderer CSS files: **71**. Redesign CSS files: **26**. React TSX files: **1681**.
 
 All files below are in this independent source tree. Edit them directly for live refresh, or use `ui-lab/overrides.css` for a simpler reversible overlay.
 
@@ -22,6 +22,7 @@ Layout is also expressed through JSX structure and Tailwind className strings in
 - `apps/desktop/src/app/chat/composer/status-stack/drawer.css`
 - `apps/desktop/src/app/chat/items/chat-items.css`
 - `apps/desktop/src/app/chat/sidebar/portal/create-account-card.css`
+- `apps/desktop/src/app/chat/sidebar/portal/portal-sidebar-indicators.css`
 - `apps/desktop/src/app/chat/sidebar/portal/portal-sidebar.css`
 - `apps/desktop/src/app/chat/sidebar/portal/usage-stats-card.css`
 - `apps/desktop/src/app/chat/stage.css`
