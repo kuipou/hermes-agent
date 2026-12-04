@@ -36,6 +36,20 @@ The browser ultimately displays HTML/DOM and CSS. The editable layout source is 
 
 `apps/desktop/index.html` is only the document shell. Changing that alone does not give you the whole interface. This checkout contains the full renderer source, components, CSS, icons and related assets.
 
+## Kitchen sink: styles and reused components
+
+Open **http://127.0.0.1:5186/?lab=kitchen-sink&shell=redesign**, or click **Kitchen sink ↗** beside the CSS toolbar on the ordinary preview.
+
+- **Components:** imports the real upstream design-system registry and renders its variants/states. Search by name, source, usage or variant, or filter the component families.
+- **Design tokens:** native colour/type/spacing/shape/motion/layer specimens read directly from the redesign token CSS, with resolved values and copy-name controls. The light/dark and accent controls use the real native theme path, scoped to this browser's playground origin.
+- **Content & layout:** the real shared content/section/settings/notice patterns.
+- **CSS & source:** read-only source viewer for every renderer stylesheet, lab CSS and shared UI component file. CSS search includes file contents; click a component's source path to inspect it and copy paths/source.
+- **Coverage:** accounts for shared UI files that need host state, network content or other context instead of pretending every component can run standalone.
+
+Use **Open CSS editor** to apply the existing live overrides; token readouts refresh after draft edits. CSS drafts/preferences remain local to this origin. Source editing still happens in your code editor, and no changes are applied to installed Desktop.
+
+Workbench source is under `apps/desktop/ui-lab/`; its optional entry selection is in `apps/desktop/ui-lab-entry.ts`. No production renderer route or component was modified. The aggregate check now includes a focused strict TSX check and an interaction-based kitchen-sink browser suite in addition to the existing playground regression suite.
+
 ## Three ways to edit
 
 ### 1. Immediate browser CSS experiments

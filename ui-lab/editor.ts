@@ -18,6 +18,7 @@ export function installLabEditor() {
       #toggle { position:fixed; z-index:2147483646; right:18px; bottom:16px; box-shadow:0 3px 18px #0007; background:#292638; border-color:#9e8bea; text-align:left; }
       #toggle strong { color:#c9baff; letter-spacing:.08em; }
       #toggle small { display:block; color:#ddd5f5; font-size:10px; }
+      #gallery { position:fixed; z-index:2147483646; right:207px; bottom:16px; padding:10px; border:1px solid #71678e; border-radius:7px; background:#292638; color:#eceaf6; text-decoration:none; box-shadow:0 3px 18px #0007; }
       #panel { position:fixed; z-index:2147483647; right:14px; top:16px; bottom:76px; width:min(440px,calc(100vw - 28px)); background:#22212d; color:#eceaf6; border:1px solid #71678e; border-radius:12px; box-shadow:0 16px 64px #0008; padding:16px; display:flex; flex-direction:column; gap:10px; }
       #panel[hidden],#box[hidden] { display:none; }
       header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -30,6 +31,7 @@ export function installLabEditor() {
       #box { position:fixed; z-index:2147483645; pointer-events:none; border:2px solid #ac85ff; background:#a784ff20; }
     </style>
     <button id="toggle" aria-label="Open isolated CSS playground"><strong>UI LAB / CSS</strong><small>DEMO DATA · NO LIVE BACKEND</small></button>
+    <a id="gallery" href="/?lab=kitchen-sink&amp;shell=redesign">Kitchen sink ↗</a>
     <section id="panel" hidden aria-label="Isolated CSS editor">
       <header><h2>CSS playground</h2><button id="close" aria-label="Close CSS playground">×</button></header>
       <p class="muted">Real Hermes renderer. This draft only changes this playground's browser page.</p>
@@ -49,6 +51,7 @@ export function installLabEditor() {
     liveStyle.textContent = editor.value
     localStorage.setItem(DRAFT_KEY, editor.value)
     status.textContent = 'Applied to this playground only. Draft saved in this browser.'
+    window.dispatchEvent(new Event('hermes-ui-lab:css-applied'))
   }
   editor.addEventListener('input', apply)
   const open = () => {
@@ -56,6 +59,7 @@ export function installLabEditor() {
     shadow.querySelector('#diagnostics')!.textContent = JSON.stringify((window as any).__HERMES_UI_LAB__, null, 2)
   }
   shadow.querySelector('#toggle')!.addEventListener('click', () => { if (panel.hidden) open(); else panel.hidden = true })
+  window.addEventListener('hermes-ui-lab:open-editor', open)
   shadow.querySelector('#close')!.addEventListener('click', () => { panel.hidden = true })
   shadow.querySelector('#clear')!.addEventListener('click', () => { editor.value = ''; apply(); status.textContent = 'Browser draft cleared. Source-file styles are unchanged.' })
   shadow.querySelector('#export')!.addEventListener('click', () => {

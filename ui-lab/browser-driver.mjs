@@ -10,7 +10,7 @@ export async function launchBrowser() {
   const profile = path.join(run, 'profile'); fs.mkdirSync(profile)
   const log = fs.openSync(path.join(run, 'edge.log'), 'w')
   const browser = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', [
-    '--headless=new', '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1',
+    '--headless=new', '--disable-gpu', '--remote-debugging-port=0', '--remote-debugging-address=127.0.0.1',
     `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check',
     '--disable-background-networking', '--disable-sync', '--disable-default-apps',
     '--disable-component-update', '--disable-features=msEdgeSidebarV2,msEdgeSpotlight,msImplicitSignin',
