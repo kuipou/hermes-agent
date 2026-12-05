@@ -1,6 +1,54 @@
 # Redesign upstream review
 
-## Current refresh: native CLI-view development baseline through 403e2102
+## Current refresh: merged-only snapshot through 3395650
+
+The owner authorized refreshing the isolated playground from the reviewed merged snapshot, excluding open PRs and requiring fresh qualification before pushing. The admitted source is upstream main `33956501940a5623205fcde896ac4843ddd44111` (tree `7835fe03438a4172147a2492c7408e55b97a27ec`), sampled at `2026-12-05T02:12:33Z`. It is an immutable selection, not an instruction to track a moving main.
+
+- Previous qualified upstream: `403e21026342e4fb5856fee10926213e10b9e678`.
+- Previous published playground tip preserved as the first merge parent: `03ffd7577d06ef7ba9b4155cc276e2e758166f44`.
+- Complete source range: 685 upstream commits and 2,422 changed paths, including 878 native renderer/Electron/shared-source paths. The full Git inventory was used, not a capped GitHub compare file list.
+- The merge has no conflicts. All 38 playground-owned paths initially survived byte-identically, including the kitchen sink, CSS editor, fixtures and overrides. Only explicit provenance/inventory/documentation and demonstrated lab-compatibility adjustments are permitted afterward.
+- Native product source remains identical to the selected upstream snapshot. No open/draft PR is cherry-picked; no rebase, reset, force-push, fork-main update or installed-app change is part of the refresh.
+- Of the live tracker's 105 unique fix-PR references, 51 newly merged PRs belong to this snapshot, 29 were already included, 22 remained open and three closed without merging. Newer merged work outside that reference set is retained as upstream source too.
+
+### Included merged highlights
+
+- #163741: consistent shared context-menu row sizing and highlights.
+- #164011 and #163623: expanded tool-step alignment/padding and available width for tool/model labels.
+- #163644 and #164309: heavier display typography and standardized page headers.
+- #163787 and #163912: Settings search, redesigned cards/subpages and appearance controls.
+- #164234: simplified growing composer and one-click microphone dictation.
+- #164289: browser/preview pages dock in the right panel and regain close controls.
+- #164340: no-op middle Settings breadcrumbs are no longer presented as clickable.
+
+Each merge is part of the selected main ancestry. These are source-inclusion claims, not individual real-backend/native feature certifications. Dark-mode contrast #163802, bubble transparency #164172, caption-band #163124, narrow-page #162890 and resizable Pinned #163738 remain outside the selected merged-only source.
+
+### Explicit admission of the six changed pinned boundaries
+
+- `apps/shared/src/gateway-contract.generated.ts`: optional roster tasks, project identity, MCP descriptions/tool annotations/probe refresh, extra optional execution fields and deprecated empty MCP catalog semantics. The fixture's empty rosters/projects do not invent these values; unsupported mutations/probes still fail.
+- `apps/desktop/src/api/client.ts`: canonical socket attachment, request-owner identity after a segment resume, and additional attach-required verbs. The lab continues to dial its own in-memory legacy socket with no `native_dial` and advertises `session_authority: false`; it does not grant canonical execution authority or manufacture successful attachment mutations.
+- `apps/desktop/src/api/canonical-protocol.ts`: optional omit-messages forwarding and project identity on canonical creation. The lab neither creates real sessions nor broadens its mutation allowance.
+- `apps/desktop/src/global.d.ts`: updater `aheadOfRelease` can be null when evidence is unavailable. The lab still disables updater operations and does not run checks/downloads/installers.
+- `pm/lock.json`: llama.cpp artifact versions/hashes change, but Node/pnpm specifications do not. The existing local Node/pnpm are admitted against their pinned archives; no model runtime is downloaded or launched.
+- `pnpm-lock.yaml`: Desktop dependencies and root JS tooling change. Refresh with the selected frozen lockfile, local store, ignored lifecycle scripts and no Electron/browser download. Do not claim the old dependency installation is compatible by version labels alone.
+
+The other five pins (RPC transport/events, renderer/native preference persistence and Vite config) are unchanged. UI preferences and user CSS drafts retain their original keys and origin; source overrides remain unchanged. Qualification uses a separate disposable browser profile and still covers CSS editing/export/persistence/clear/HMR and HTTP/WebSocket/backend-write rejection.
+
+### Qualification and publication gate
+
+Run both strict lab TypeScript roots and the existing playground plus kitchen-sink browser suites on the final source fingerprint after a cold preview start. A failing child keeps the aggregate failed and blocks publication. Adapt only demonstrated lab compatibility or verifier navigation/selection changes; retain native behavior and negative controls. Record actual exits, collected check identities, renderer/network errors and before/after source/override hashes.
+
+Publish only the tested `ui-playground` merge with both historical and selected upstream parents retained, read back its exact remote tree and parents, and verify fork main stays at its preflight SHA. Browser success does not certify native caption geometry, packaged preview lifecycle, production gateways, updater execution or WSL runtime.
+
+### Fresh Windows browser qualification
+
+The frozen-lockfile installation exited 0. After a cold preview start, the retained public lab checker finished at `2026-12-05T03:02:52Z` with aggregate exit 0: both strict TypeScript roots exited 0; the ordinary playground's 13 named browser checks and the kitchen sink's 14 named browser checks passed. No fixture, bridge, native source, gallery or verification changes were necessary. The only refresh-specific lab edits are this review, README, upstream provenance and the regenerated CSS inventory.
+
+The run binds 4,797 declared source/configuration files to SHA-256 fingerprint `e5406d2a607c9ff85a4910cc7fe59bab22bc49dc595f95d3ee6ea1ee2de8894f`; the checker verified the same bytes afterward, including the restored HMR probe. The source override remained unchanged. Both browser suites reported no renderer exceptions, console errors or off-origin HTTP requests; explicit off-origin HTTP/WebSocket and backend-write negative controls remained rejected. The nine captures are distinct run-owned screenshots, not native application certification.
+
+The local qualification receipt is under `ui-lab/.state/qualification-2026-12-05T03-00-16-380Z/qualification.json`; raw browser reports, process exits and preservation/publication receipts remain local ignored evidence. Documentation is explicitly outside the executable-source fingerprint. The lab-only staged whitespace check passed; the full historical merge carries six pre-existing whitespace findings across five upstream-exact files, deliberately left unmodified.
+
+## Archived refresh: native CLI-view development baseline through 403e2102
 
 The owner selected the built-in/native direction for desk-cli-view and requested refreshing the isolated playground before designing that change. This refresh pins main `403e21026342e4fb5856fee10926213e10b9e678` (tree `1ee21ef2710bdac1b2ebc5eede45a13ec5d58c56`), sampled at `2026-12-03T10:51:04Z`. It updates the source baseline; it does not itself implement or install the new optional CLI mode.
 

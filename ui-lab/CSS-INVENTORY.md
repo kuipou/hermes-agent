@@ -1,8 +1,8 @@
 # Full renderer stylesheet inventory
 
-Source baseline: `403e21026342e4fb5856fee10926213e10b9e678` (independent main checkout).
+Source baseline: `33956501940a5623205fcde896ac4843ddd44111` (independent main checkout).
 
-Tracked renderer CSS files: **71**. Redesign CSS files: **26**. React TSX files: **1681**.
+Tracked renderer CSS files: **74**. Redesign CSS files: **27**. React TSX files: **1752**.
 
 All files below are in this independent source tree. Edit them directly for live refresh, or use `ui-lab/overrides.css` for a simpler reversible overlay.
 
@@ -19,6 +19,7 @@ Layout is also expressed through JSX structure and Tailwind className strings in
 - `apps/desktop/src/app/capabilities/connectors/redesign/connections.css`
 - `apps/desktop/src/app/capabilities/ui/capability-search.css`
 - `apps/desktop/src/app/capabilities/ui/page.css`
+- `apps/desktop/src/app/chat/composer/compact-controls-sheet.css`
 - `apps/desktop/src/app/chat/composer/status-stack/drawer.css`
 - `apps/desktop/src/app/chat/items/chat-items.css`
 - `apps/desktop/src/app/chat/sidebar/portal/create-account-card.css`
@@ -34,6 +35,7 @@ Layout is also expressed through JSX structure and Tailwind className strings in
 - `apps/desktop/src/app/redesign/design-system/design-system.css`
 - `apps/desktop/src/app/redesign/overview-pane.css`
 - `apps/desktop/src/app/redesign/page-hero.css`
+- `apps/desktop/src/app/redesign/page-section.css`
 - `apps/desktop/src/app/redesign/portal-artwork.css`
 - `apps/desktop/src/app/redesign/portal-composer.css`
 - `apps/desktop/src/app/redesign/portal-controls.css`
@@ -77,6 +79,7 @@ Layout is also expressed through JSX structure and Tailwind className strings in
 - `apps/desktop/src/components/ui/glyph-spinner.css`
 - `apps/desktop/src/components/ui/masonry.css`
 - `apps/desktop/src/components/ui/pixel-icon.css`
+- `apps/desktop/src/components/ui/sheet.css`
 - `apps/desktop/src/components/ui/tooltip.css`
 - `apps/desktop/src/lib/tour/app-tour.css`
 - `apps/desktop/src/plugins/kanban/kanban.css`
