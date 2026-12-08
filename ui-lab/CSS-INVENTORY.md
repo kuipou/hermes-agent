@@ -1,8 +1,8 @@
 # Full renderer stylesheet inventory
 
-Source baseline: `33956501940a5623205fcde896ac4843ddd44111` (independent main checkout).
+Source baseline: `4da9081ca72c55b8ec3d1611f8c900427ddd3946` (independent main checkout).
 
-Tracked renderer CSS files: **74**. Redesign CSS files: **27**. React TSX files: **1752**.
+Tracked renderer CSS files: **78**. Redesign CSS files: **27**. React TSX files: **1896**.
 
 All files below are in this independent source tree. Edit them directly for live refresh, or use `ui-lab/overrides.css` for a simpler reversible overlay.
 
@@ -11,7 +11,6 @@ Layout is also expressed through JSX structure and Tailwind className strings in
 ## Stylesheets
 
 - `apps/desktop/src/app/agent-settings/agent-settings.css`
-- `apps/desktop/src/app/agent-settings/history.css`
 - `apps/desktop/src/app/agent-settings/settings-editor.css`
 - `apps/desktop/src/app/capabilities/catalog/catalog-discovery.css`
 - `apps/desktop/src/app/capabilities/catalog/catalog.css`
@@ -66,9 +65,14 @@ Layout is also expressed through JSX structure and Tailwind className strings in
 - `apps/desktop/src/app/settings/global-overviews.css`
 - `apps/desktop/src/app/settings/portal-safety-fields.css`
 - `apps/desktop/src/app/shell/butterbar.css`
+- `apps/desktop/src/app/shell/model-picker/model-picker-filters.css`
 - `apps/desktop/src/app/wake-indicator/wake-indicator.css`
+- `apps/desktop/src/components/assistant-ui/github-pr-link.css`
+- `apps/desktop/src/components/assistant-ui/linear-issue-link.css`
 - `apps/desktop/src/components/assistant-ui/thread/redesign.css`
+- `apps/desktop/src/components/assistant-ui/thread/review-note.css`
 - `apps/desktop/src/components/assistant-ui/thread/timeline.css`
+- `apps/desktop/src/components/chat-identity-chip.css`
 - `apps/desktop/src/components/chat/status-stack.css`
 - `apps/desktop/src/components/free-tier/plan-limit.css`
 - `apps/desktop/src/components/onboarding/first-run/intro-copy.css`

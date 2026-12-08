@@ -33,7 +33,7 @@ async function click(label, shadowSelector = null) {
   while (!point && Date.now() < clickDeadline) {
     point = await browser.evaluate(`(()=>{
     const r=${shadowSelector ? `document.getElementById('hermes-ui-lab-toolbar').shadowRoot` : 'document'};
-    const es=${shadowSelector ? `[r.querySelector(${JSON.stringify(shadowSelector)})]` : `[...r.querySelectorAll('button,a,[role="button"],[role="tab"],[role="menuitem"]')].filter(e=>[e.getAttribute('aria-label'),e.getAttribute('title'),e.innerText?.trim(),e.textContent?.trim()].some(v=>v===${JSON.stringify(label)}||v?.startsWith(${JSON.stringify(label)}+' ')))`};
+    const es=${shadowSelector ? `[r.querySelector(${JSON.stringify(shadowSelector)})]` : `[...r.querySelectorAll('button,a,[role="button"],[role="tab"],[role="menuitem"]')].filter(e=>[e.getAttribute('aria-label'),e.getAttribute('title'),e.innerText?.trim(),e.textContent?.trim()].some(v=>v===${JSON.stringify(label)}||(v?.startsWith(${JSON.stringify(label)})&&/\\s/.test(v[${JSON.stringify(label)}.length]))))`};
     for(const e of es){if(!e||e.disabled)continue;e.scrollIntoView({block:'nearest',inline:'nearest'});const b=e.getBoundingClientRect();const x=b.left+b.width/2,y=b.top+b.height/2;const hit=r.elementFromPoint(x,y);if(b.width&&b.height&&x>=0&&y>=0&&x<innerWidth&&y<innerHeight&&(hit===e||e.contains(hit))){return {x,y}}}return null})()`)
     if (!point) await sleep(250)
   }
@@ -56,7 +56,11 @@ try {
   if (await browser.evaluate(`document.body.innerText.includes('Let’s get to work')`)) await click('Let’s get to work')
   pass('real redesigned renderer boots', await browser.evaluate(`({shell:document.documentElement.dataset.shell,fixtureOnly:window.__HERMES_UI_LAB__.fixtureOnly})`))
   await click('Layout and tool-card example')
-  await wait(`document.body.innerText.includes('A safe place to adjust the interface')`, 'demo transcript')
+  await wait(`document.body.innerText.includes('Layout checklist') && Boolean(document.querySelector('[data-slot="aui_turn-work-summary"]'))`, 'demo answer and native work fold')
+  assert.equal(await browser.evaluate(`document.querySelector('[data-slot="aui_turn-work-summary"] button').getAttribute('aria-expanded')`), 'false')
+  await click('Worked for')
+  await wait(`document.body.innerText.includes('A safe place to adjust the interface') && document.querySelector('[data-slot="aui_turn-work-summary"] button').getAttribute('aria-expanded')==='true'`, 'native work disclosure reveals the demo transcript')
+  pass('native finished-turn work fold opens and reveals the original demo content', 'The answer stays visible while the native Worked for disclosure restores the earlier work')
   await screenshot('demo-chat')
   pass('native chat layout and synthetic transcript render', await browser.evaluate(`({hash:location.hash,text:document.body.innerText.slice(0,9000)})`))
 
@@ -106,11 +110,11 @@ try {
   pass('source CSS hot-refreshes without reloading the page', 'Task-owned test stylesheet changed and restored; user override file untouched')
 
   await click('Settings')
-  await wait(`document.querySelector('[data-slot="portal-settings-menu"] [role="menu"]') !== null`, 'native Settings menu')
+  await wait(`location.hash.includes('/settings') && document.querySelector('[data-slot="settings-home"]') !== null`, 'native Settings home page')
   await screenshot('settings')
-  pass('native Settings menu is reachable', await browser.evaluate(`({hash:location.hash,text:document.querySelector('[data-slot="portal-settings-menu"]').innerText})`))
+  pass('native Settings home page is reachable from the rail', await browser.evaluate(`({hash:location.hash,text:document.querySelector('[data-slot="settings-home"]').innerText.slice(0,4000)})`))
   await click('Appearance')
-  await wait(`location.hash.includes('/settings') && document.querySelector('[data-slot="appearance-overview"]') !== null && document.querySelector('[data-slot="portal-settings-menu"]') === null`, 'real Appearance settings page')
+  await wait(`location.hash.includes('/settings') && document.querySelector('[data-slot="appearance-overview"]') !== null && document.querySelector('[data-slot="settings-home"]') === null`, 'real Appearance settings page')
   await screenshot('appearance')
   pass('real Appearance settings controls are reachable', await browser.evaluate(`({hash:location.hash,text:document.querySelector('[data-slot="appearance-overview"]').innerText})`))
 

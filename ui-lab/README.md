@@ -2,7 +2,7 @@
 
 This is an independent copy of the **real Hermes Desktop renderer**, plus a browser-only fixture harness and CSS editor. It is **not** the installed app and has no running Hermes backend or LLM.
 
-Location: your independent checkout. Upstream main snapshot: `33956501940a5623205fcde896ac4843ddd44111`, including merged Settings/card/header updates, simplified composer, preview close controls, menu sizing and tool-step alignment; see `UPSTREAM.json` and `UPSTREAM-REVIEW.md`. The browser fixture never executes the updater. Branch: `ui-playground` in https://github.com/kuipou/hermes-agent. This remains the upstream-source baseline for a separately developed opt-in native CLI-view mode, not a claim that the desk-cli feature is already implemented.
+Location: your independent checkout. Upstream main snapshot: `4da9081ca72c55b8ec3d1611f8c900427ddd3946`, including merged typography/custom-skin consistency, sidebar spacing, composer alignment, folded work logs, split-page limits and long-turn transcript fixes; see `UPSTREAM.json` and `UPSTREAM-REVIEW.md`. The browser fixture never executes the updater. Branch: `ui-playground` in https://github.com/kuipou/hermes-agent. This remains the upstream-source baseline for a separately developed opt-in native CLI-view mode, not a claim that the desk-cli feature is already implemented.
 
 ## First run on another computer
 

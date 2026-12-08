@@ -1,6 +1,39 @@
 # Redesign upstream review
 
-## Current refresh: merged-only snapshot through 3395650
+## Current refresh: merged-only snapshot through 4da9081
+
+The owner requested merging the discovered work into the playground. The frozen upstream selection is `4da9081ca72c55b8ec3d1611f8c900427ddd3946` (tree `4ef8c0d6d7e0d76b80e64e98c020e2ea095b57fb`). It includes all seven previously reported merged PRs: #164478 (typography), #164790 (custom skins), #165257 (sidebar spacing/menu placement), #165866 (composer alignment), #165986 (folded work log), #166010 (one page per split side) and #166101 (long-turn transcript deduplication). Their merge commits were verified strictly after the prior qualified pin and as ancestors of this sample. These are source-inclusion claims, not independent certification of each feature against a production backend.
+
+- Previous qualified upstream: `33956501940a5623205fcde896ac4843ddd44111`.
+- Existing playground tip retained as the first merge parent: `e111a09b8f6166b1cf9c5cdccb7f24983a18eecd`.
+- Complete local Git comparison: 2,789 upstream commits, 4,364 changed paths and 2,157 Desktop/shared paths. These counts come from Git, not the capped GitHub compare file list.
+- The ordinary merge is conflict-free. All 37 playground-owned Git blobs and their original working bytes initially survived unchanged, including overrides, editor, kitchen sink and fixtures. Provenance/inventory/documentation updates and only demonstrated lab compatibility fixes may follow.
+- Native renderer/shared/Electron product sources must remain identical to the selected upstream. No open PR is cherry-picked; #163802 remains excluded. No reset, rebase, force-push, fork-main update, installed Desktop or real gateway change is authorized by this refresh.
+
+### Explicit fixture/toolchain admission
+
+Six existing pins change. The complete 2,266-line diff was inspected before repinning:
+
+1. Generated RPC declarations add optional model/project/cursor/queue/error fields, optional handshake/device capabilities, new opt-in device/server requests and canonical methods. Existing empty legacy project/roster fixtures remain intentional; new mutation methods are not implemented as success.
+2. Shared gateway transport adds opt-in folded `client.hello`, per-session replay routing, liveness and close diagnostics. The fixture does not advertise `resumed_handshake`, heartbeat or device authority, so it retains the supported legacy handshake rather than claiming canonical compatibility. Direct request-channel source is now guarded too.
+3. Desktop API routing adds remote-device declaration, Cloud passive-contact and profile-aware owner routing. The lab has one synthetic local connection, no device bridge and no real Cloud registry. Unsupported execution remains unavailable.
+4. Canonical history forwards optional `queue_held`; the legacy-only fixture does not exercise canonical queue mutations.
+5. Native preference writes accept optional bases and use shared JSON rebasing. The retained fixture is single-origin/single-writer browser persistence, not concurrent native writer certification. The directly affected renderer sync caller is now guarded too.
+6. Native bridge declarations add optional device/service/Cloud capabilities and widen optional arguments. Absent capabilities stay absent; no installer/updater/OS execution is enabled.
+
+The other five original pins are unchanged. Root package, both lockfiles, Node/pnpm versions and Vite inputs are unchanged; Desktop package changes are test scripts only, so the existing pinned dependencies are retained without an upgrade. Vitest partition changes do not replace the retained public lab TypeScript/browser checker.
+
+### Qualification gate
+
+Cold-start the owned loopback preview and run both strict TypeScript roots, ordinary playground interaction checks and kitchen-sink checks against the final source fingerprint. Preserve ordinary-browser CSS drafts and source overrides; use the checker's disposable Edge profiles. Keep CSS selection/edit/export/reload/clear/HMR restoration, real Settings/Appearance navigation and off-origin HTTP/WebSocket/backend-write negative controls. A failing child blocks publication. Browser-only results do not certify native device execution, concurrent preference writers, production gateway semantics, packaged Desktop, updater execution or WSL runtime.
+
+### Fresh Windows browser qualification
+
+A fresh loopback preview started at `2026-12-08T17:15:50Z`. `python3 -I -B ui-lab/run.py check` finished at `2026-12-08T17:18:21Z` with aggregate exit 0: both strict TypeScript roots passed, as did all 14 ordinary playground checks and all 14 kitchen-sink checks. The ordinary checker now opens the native “Worked for” disclosure and follows Settings home → Appearance instead of expecting the former popover. No product source or fixture behavior was changed to pass the checks.
+
+The run binds 5,213 source/configuration files to SHA-256 fingerprint `1e61dd448aefb543c92b2f3cac8dc33a5ce590cb87f9635e13c90e7eb6016bcf`. The checker verified unchanged source bytes after testing, including the restored HMR probe. The source override was unchanged; both disposable Edge suites reported no renderer exceptions, console errors or off-origin HTTP requests, and the explicit HTTP/WebSocket/backend-write guards passed. The local receipt is `ui-lab/.state/qualification-2026-12-08T17-15-57-678Z/qualification.json`. Lab-only whitespace checks passed; whole-merge whitespace findings match the selected upstream delta and were not rewritten. Historical results below apply only to their original snapshots.
+
+## Archived refresh: merged-only snapshot through 3395650
 
 The owner authorized refreshing the isolated playground from the reviewed merged snapshot, excluding open PRs and requiring fresh qualification before pushing. The admitted source is upstream main `33956501940a5623205fcde896ac4843ddd44111` (tree `7835fe03438a4172147a2492c7408e55b97a27ec`), sampled at `2026-12-05T02:12:33Z`. It is an immutable selection, not an instruction to track a moving main.
 
