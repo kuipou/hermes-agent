@@ -589,6 +589,12 @@ export const jaOverrides = {
       colorModeDesc: '固定モードを選ぶか、Hermes をシステム設定に合わせます。',
       toolViewTitle: 'ツール呼び出しの表示',
       toolViewDesc: 'プロダクト表示は生のツールペイロードを隠し、テクニカル表示は入出力をすべて表示します。',
+      cliToolRowsTitle: 'CLI スタイルのツール行',
+      cliToolRowsDesc:
+        'コンパクトなコマンドライン風の見出しを使用します。入出力の詳細表示は別に設定します。',
+      groupToolCallsTitle: 'ツール呼び出しをグループ化',
+      groupToolCallsDesc:
+        '連続した呼び出しを折りたたみ可能なグループにまとめます。オフにすると各行を順番に表示します。',
       hideCodeDiffsTitle: 'コードの差分を非表示',
       hideCodeDiffsDesc: 'ファイル編集は追加・削除行数付きのインラインツール行で表示し、コードは表示しません。',
       hideThreadTimelineTitle: 'スレッドのタイムラインバーを非表示',

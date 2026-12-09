@@ -59,6 +59,8 @@ const SHARED_KEYS: ReadonlySet<string> = new Set([
   // Transcript and tools.
   'hermes.desktop.hideThreadTimeline',
   'hermes.desktop.reasoning.collapsedByDefault',
+  'hermes.desktop.toolView.cli.v1',
+  'hermes.desktop.toolView.grouped.v1',
   'hermes.desktop.toolView.hideCodeDiffs',
   'hermes.desktop.toolView.technical',
   // Shell, panes and behaviour.

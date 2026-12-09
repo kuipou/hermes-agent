@@ -828,6 +828,10 @@ export interface Translations extends NoticeTranslations, BillingTranslations {
       colorModeDesc: string
       toolViewTitle: string
       toolViewDesc: string
+      cliToolRowsTitle: string
+      cliToolRowsDesc: string
+      groupToolCallsTitle: string
+      groupToolCallsDesc: string
       hideCodeDiffsTitle: string
       hideCodeDiffsDesc: string
       hideThreadTimelineTitle: string

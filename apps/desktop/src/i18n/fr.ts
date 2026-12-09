@@ -1075,6 +1075,12 @@ export const frOverrides = {
       toolViewTitle: "Affichage des appels d'outil",
       toolViewDesc:
         'Le mode Produit masque les charges utiles brutes ; le mode Technique affiche les entrées/sorties complètes.',
+      cliToolRowsTitle: 'Lignes d’outils de style CLI',
+      cliToolRowsDesc:
+        'Utiliser des en-têtes compacts de type ligne de commande. Le détail des entrées et sorties se règle séparément.',
+      groupToolCallsTitle: 'Regrouper les appels d’outils',
+      groupToolCallsDesc:
+        'Réunir les appels consécutifs dans un groupe repliable. Désactiver pour afficher les lignes individuellement dans l’ordre.',
       hideCodeDiffsTitle: 'Masquer les diffs de code',
       hideCodeDiffsDesc:
         'Afficher les modifications de fichiers sous forme de lignes d’outil avec le nombre de lignes ajoutées/supprimées, sans le code.',

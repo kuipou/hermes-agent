@@ -105,6 +105,7 @@ import {
 } from './settings-page-search'
 import { SimplifiedAgentFeedback } from './simplified-agent-feedback'
 import { TerminalFontSetting } from './terminal-font-setting'
+import { ToolPresentationSettings } from './tool-presentation-settings'
 import { useSettingDeepLink } from './use-setting-deep-link'
 
 // display.resume_last_session lives in the backend config record (shared with
@@ -1166,6 +1167,7 @@ function AppearanceChatInteractionSettings() {
     <>
       {!portal && <VibeHeartsRow />}
       <ToolCallsRow />
+      <ToolPresentationSettings />
       <HideCodeDiffsRow />
       <CollapseThinkingRow />
       <LinkPreviewsRow />
@@ -1390,6 +1392,7 @@ export function AppearanceAdvancedSettings() {
       </AdvancedGroup>
       <AdvancedGroup title={copy.groups.chat}>
         <ToolCallsRow copy={copy.toolCalls} />
+        <ToolPresentationSettings />
         <HideCodeDiffsRow copy={copy.hideCodeDiffs} />
         <CollapseThinkingRow copy={copy.collapseThinking} />
         <LinkPreviewsRow copy={copy.linkPreviews} />

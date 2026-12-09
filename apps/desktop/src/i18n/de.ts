@@ -1070,6 +1070,12 @@ export const deOverrides = {
       colorModeDesc: 'Wählen Sie einen festen Modus oder lassen Sie Hermes Ihrer Systemeinstellung folgen.',
       toolViewTitle: 'Tool-Aufruf-Anzeige',
       toolViewDesc: 'Produkt versteckt rohe Tool-Payloads; Technisch zeigt vollständige Ein-/Ausgabe.',
+      cliToolRowsTitle: 'Tool-Zeilen im CLI-Stil',
+      cliToolRowsDesc:
+        'Kompakte Kopfzeilen im Befehlszeilenstil verwenden. Ein- und Ausgabedetails werden separat eingestellt.',
+      groupToolCallsTitle: 'Tool-Aufrufe gruppieren',
+      groupToolCallsDesc:
+        'Aufeinanderfolgende Aufrufe in einer aufklappbaren Gruppe bündeln. Ausgeschaltet erscheinen einzelne Zeilen in ihrer Reihenfolge.',
       hideCodeDiffsTitle: 'Code-Diffs ausblenden',
       hideCodeDiffsDesc:
         'Dateiänderungen als Tool-Zeilen mit Anzahl hinzugefügter/entfernter Zeilen anzeigen, ohne den Code.',

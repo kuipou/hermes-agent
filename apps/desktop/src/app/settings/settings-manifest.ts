@@ -299,6 +299,16 @@ export const SETTINGS_MANIFEST = {
       'toolView',
       'toolCalls'
     ),
+    cliToolRows: appearanceSetting(
+      'chat-display',
+      ['tool activity', 'cli', 'command line', 'terminal', 'compact', 'tool rows', 'style'],
+      'cliToolRows'
+    ),
+    groupToolCalls: appearanceSetting(
+      'chat-display',
+      ['tool activity', 'group', 'grouped', 'individual', 'ungroup', 'chronological', 'tool calls'],
+      'groupToolCalls'
+    ),
     hideCodeDiffs: redesignedAppearanceSetting(
       'chat-display',
       ['code', 'diff', 'patch', 'file edits', 'inline', 'added', 'removed'],

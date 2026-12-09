@@ -1074,6 +1074,12 @@ export const esOverrides = {
       colorModeDesc: 'Elige un modo fijo o deja que Hermes siga la configuración del sistema.',
       toolViewTitle: 'Visualización de llamadas a herramientas',
       toolViewDesc: 'Producto oculta las cargas útiles sin procesar; Técnico muestra entrada/salida completas.',
+      cliToolRowsTitle: 'Filas de herramientas estilo CLI',
+      cliToolRowsDesc:
+        'Usa encabezados compactos de estilo de línea de comandos. El detalle de entrada y salida se configura aparte.',
+      groupToolCallsTitle: 'Agrupar llamadas a herramientas',
+      groupToolCallsDesc:
+        'Mantén las llamadas consecutivas en un grupo desplegable. Desactívalo para mostrar filas individuales en orden.',
       hideCodeDiffsTitle: 'Ocultar diffs de código',
       hideCodeDiffsDesc:
         'Muestra las ediciones de archivos como filas de herramienta con el recuento de líneas añadidas/eliminadas, sin el código.',
